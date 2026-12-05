@@ -1,0 +1,423 @@
+Narash IT whatApp group Interview Questions
+============================================
+1. Understanding the Objective
+
+To build AI/ML solutions that can extract structured information (key-value pairs) from semi-structured and unstructured documents like invoices, pay slips, and bank statements using KVM and OCR-based models.
+
+2. Approach / Workflow
+
+Phase 1 – Requirement Analysis
+	•	Identify all document types and formats (PDFs, scans, images).
+	•	Define key-value fields to extract (e.g., name, account number, amount, due date, etc.).
+
+Phase 2 – Data Collection & Annotation
+	•	Gather a dataset of utility bills, pay slips, bank statements, etc.
+	•	Annotate key-value pairs using tools like Label Studio or Amazon SageMaker Ground Truth.
+
+Phase 3 – Model Development
+	•	Use OCR-based frameworks (AWS Textract, Google Document AI, Azure Form Recognizer)…
+
+
+=================================================================
+Company name - Nomiso India Private Limited
+Designation - Senior LLM Engineer
+Duration - 1 Hr
+
+Positional Encoding
+Could you discuss how positional encoding impacts the learning process in transformers compared to RNNs or LSTMs, which inherently account for sequence order? 
+What are the challenges/considerations associated with positional encoding in transformers?
+
+Feed-Forward Network (FFN)
+Can you describe the FFN role in the transformer architecture? 
+The model we are looking for captures a complex pattern. Do you have a map from there?
+What are the trade-offs or challenges in implementing Feed-forward networks within the transformer model?
+How do residual connections improve the performance of these neural networks within transformers?
+How residual Connections help in addressing the vanishing gradient problem commonly faced in deep networks?
+What are the potential drawbacks of concentrations when using residual connections in transformer models?
+
+Self-attention mechanism
+Could you describe how the query, key, and value matrices function within self-attention?
+What product attention related to these query key and value matrices, and what purpose does scaling serve here?
+What are the challenges of self-attention when dealing with long sequences?
+
+Prompt- Engineering(Temperature and top-k, top-p sampling in LLM)
+How does temperature control randomness in language models?
+How temperature, top-k, and top-p contribute to diversity in generated outputs, and why that’s useful.
+What are the advantages of using TOP-P Nucleus Sampling over TOP-K Sampling?
+How do you define zero-shot prompting in a language model?
+What is Few-shot prompting in terms of input and expected output?
+What are the advantages of using few-shot-prompting over zero-shot prompting?
+How does Tree of Thoughts improve upon Chain of Thought reasoning in terms of exploring reasoning paths?
+how adding heuristics into Tree of Thoughts (ToT) enhances decision-making compared to just “free-flowing thoughts”?
+how Tree of Thoughts (ToT) with heuristics can improve reasoning compared to other methods like plain Chain of Thought or free-form generation.
+
+Could you describe what REACT, reasoning plus acting, entails and its purpose in AI models?
+How does the role of tool use within React contribute to solving tasks that require access to external information?
+
+Prefix tuning for parameter efficient fine-tuning. 
+How does LoRa's low-rank decomposition contribute to fine-tuning efficiency?
+What is the core idea behind bottleneck layers in parameter-efficient fine-tuning?
+How does Continuous prompts help for efficient model adaptation?
+
+Let's move on to the differences between Naive, Advanced, and Modular RAG. 
+Can you describe a Naive RAG pipeline and its basic components? RAG component?
+What enhancements or optimizations are introduced in the Advanced RAC Pipeline to improve performance?
+Can you discuss the components involved in a modular RAG approach and how they integrate?
+
+Handling Class Imbalance and Text Classification 
+What sampling methods are commonly used to address class imbalance?
+Can you provide practical applications of sampling methods for handling class imbalance in text classification. 
+Besides sampling methods, how can loss function modification help in addressing class imbalance?
+What role do ensemble methods and threshold tuning play in dealing with class imbalance?
+Transition to subword tokenization method. Can you compare the PPE merge strategy with WordPiece?
+
+===================================================================================================================
+hen was the 1st GPT model introduced?
+What is the difference between Biased and Hallucination?
+What is the advantage of using an open source model over the GPT model?
+Can LLM models be fine tunes?
+Why do you use a vector database for your RAG based Project?
+You are given a floor plan for 1 floor and need to count all doors. What strategy will you implement?
+What is Agentic RAG? Have you implemented it?
+We know that GPT models are trained on 70b parameters. Do you know any of these parameters?
+What are automatic metrics like BLEU/ROUGE?
+What is GCP and how do you deploy project on GCP?
+
+====================================================================================================
+AI/ML (Fresher) 0-2 year exp.
+============================
+1. Why is Machine Learning used in industries? What are the different types of Machine Learning?
+2. What is the difference between Supervised Learning, Unsupervised Learning, and Reinforcement Learning in ML?
+3. What is an overfitted model? How can we handle overfitting in Machine Learning models?
+4. What is the F1 Score and why is it used?
+5. What is a Confusion Matrix and why is it used?
+6. Can you explain any one Machine Learning model that you like the most?
+7. Have you worked on LangChain? How many projects have you done using it? Can you explain one of them?
+8. Are you currently working on any project? If yes, can you show and explain it? How did you come up with the idea for this project?
+9. What is the coding workflow behind building AI/ML models?
+10. Personal project discussion (20–30 minutes)
+
+==========================================================================
+How to create a data flow diagram for a personalised chatbot in text format and in detail. Could anyone please help me?
+
+================================================================================
+
+Role : AI / ML - Gen AI specialist (Fresher)
+
+1. What is enumerate in python give a use case were to use.
+
+2. What the pipeline to do for a ML model.
+
+3. What is Overfitting in ML.
+
+4. What is Cross Validation why to use it.
+
+5. What is tokenization why we need tokenization.
+
+6. What is the difference between stemming and lemmatization.
+
+7. What is the difference between BERT and GPT model.
+
+8. GPT is a generative model or a discriminative model.
+
+9. What is Proplexity.
+
+10. What is prompt engineering what are the technique of prompting.
+
+11. Which project you are worked in and what is the use cases of your project.
+
+================================================================================
+Please provide the writeups on AI agent architectures, LLMs, NLP, and hands-on development experience with A2A Protocols and Model Context Protocols (MCP). Healthcare data standards like FHIR, HL7, ICD/CPT, X12 EDI formats. Cloud-native development experience on AWS, Azure, or GCP including Kubernetes, Docker, and CI/CD.
+
+===================================================================================
+[1:59 PM, 8/13/2025] +91 99087 28140: In three steps we can prepare the data 
+
+Step1:  extra using ocr if it is a image or scanned pdf and if it is table format install camelot python library.
+
+Step2: if it is table format in pdf, extract using camelot and the convert it to .CSV format.
+
+Step3: once we get the data into .CSV we can do data cleaning.
+==================================================================================
+## Code Example: Extract Data from PDF and Prepare for ML
+
+Below is a step-by-step Python example using popular libraries to extract tabular data from a PDF and save it as CSV, ready for machine learning.
+
+### Step 1: Install Python Libraries
+
+- Install Camelot (for table extraction):  
+  
+  pip install camelot-py
+  
+- If your PDF is scanned or image-based, consider using OCR tools like Tesseract.
+
+### Step 2: Extract Tables from PDF
+
+python
+import camelot
+
+# Specify the PDF file to extract tables from
+pdf_file = "your_file.pdf"
+
+# Extract tables from all pages
+tables = camelot.read_pdf(pdf_file, pages='all')
+
+# Check how many tables were detected
+print("Total tables extracted:", tables.n)
+
+# Export all tables to a single CSV (each appended below the previous)
+tables.export("output.csv", f="csv")
+
+# Optionally: Convert the first table to a pandas DataFrame for further ML preprocessing
+df = tables[0].df
+print(df.head())
+
+# Save the DataFrame as CSV (good for advanced ML pipelines)
+df.to_csv("single_table.csv", index=False)
+
+
+### Step 3: Clean Data (Basic)
+
+You can import the extracted CSV and use pandas for cleaning:
+
+python
+import pandas as pd
+
+# Load the extracted CSV
+df = pd.read_csv("output.csv")
+
+# Example cleaning: remove duplicates, fix column names, handle missing values
+df = df.drop_duplicates()
+df.columns = [col.strip().replace(" ", "_") for col in df.columns]
+df = df.fillna(0)
+
+# Save cleaned data for ML
+df.to_csv("cleaned_for_ml.csv", index=False)
+
+
+### Notes
+
+- For PDFs without tables, use PyPDF2 or pdfplumber for plain text extraction.  
+- For scanned PDFs, consider running OCR first, then use these table extraction tools.
+- For batch processing, Camelot and Tabula both support automatic folder-wide extraction.[1][2]
+
+*
+
+This workflow lets you easily explain and perform the process for teammates or students.  
+Replace "your_file.pdf" with your actual PDF file name, and follow this sequence to get ML-ready data.
+
+[1] https://www.geeksforgeeks.org/python/convert-pdf-to-csv-using-python/
+[2] https://thepythoncode.com/article/extract-pdf-tables-in-python-camelot
+[3] https://stackoverflow.com/questions/74579676/how-to-convert-pdf-file-into-csv-file-using-python-pandas
+[4] https://www.reddit.com/r/learnpython/comments/cggb25/i_made_my_first_semibig_project_a_pdf_to_csv/
+[5] https://realpython.com/python-csv/
+[6] https://pdftables.com/blog/pdf-to-excel-with-python
+[7] https://unstract.com/blog/extract-tables-from-pdf-python/
+
+============================================================================================
+The best algorithm for extracting data from PDFs depends on the type of data, PDF structure, and desired output format. Here are some effective approaches:
+
+For Text Extraction:
+
+1. Tesseract OCR: A popular OCR engine for extracting text from scanned or image-based PDFs.
+2. PyPDF2: A Python library for extracting text from PDFs.
+
+For Table Extraction:
+
+1. Tabula: A Java library for extracting tables from PDFs.
+2. pdfplumber: A Python library for extracting tables and other structured data from PDFs.
+
+For Layout Analysis:
+
+1. LayoutParser: A library for layout analysis and data extraction from PDFs, using deep learning models like LayoutLM.
+
+For Converting to IDE Format:
+
+1. JSON: Convert extracted data to JSON format for easy integration with IDEs.
+2. CSV: Convert tabular data to CSV format for easy import into IDEs.
+
+Some Popular Algorithms and Techniques:
+
+1. Deep learning-based approaches: Using models like CNNs, RNNs, and Transformers for data extraction.
+2. Rule-based approaches: Using predefined rules to extract data from structured PDFs.
+3. Hybrid approaches: Combining machine learning and rule-based techniques for more accurate data extraction.
+
+Some Popular Tools and Libraries:
+
+1. Hugging Face Transformers: For fine-tuning pre-trained models for data extraction tasks.
+2. PyPDF2: For extracting text and other data from PDFs.
+3. pdfminer: For extracting layout and formatting information from PDFs.
+
+When choosing an algorithm or tool, consider the specific requirements of your project, such as:
+
+1. Data complexity: Structured, semi-structured, or unstructured data.
+2. PDF structure: Image-based, text-based, or a combination of both.
+3. Accuracy requirements: High accuracy might require more complex models or hybrid approaches.
+
+By selecting the most suitable algorithm or tool, you can efficiently extract data from PDFs and utilize it in your desired IDE format.
+==========================================================
+PDFs can contain various types of data, including:
+
+1. Text: Extractable text, such as articles, reports, and documents.
+2. Images: Photos, diagrams, charts, and other visual elements.
+3. Tables: Tabular data, such as financial reports, data analysis, and research findings.
+4. Forms: Fillable forms, surveys, and questionnaires.
+5. Graphs and Charts: Visual representations of data, such as plots, charts, and infographics.
+6. Scanned Documents: Scanned images of physical documents, which may require OCR (Optical Character Recognition) to extract text.
+7. Layout and Formatting: Information about the layout, font styles, and formatting of the original document.
+
+To extract data from PDFs, you can use various tools and techniques, such as:
+
+1. PDF readers and editors: Adobe Acrobat, PDF-XChange, and other software.
+2. OCR software: Tesseract, Adobe Acrobat, and ABBYY FineReader.
+3. Data extraction libraries: PyPDF2, pdfminer, and pdfquery.
+4. PDF parsing tools: Tabula and pdfplumber.
+
+The type of data that can be extracted from a PDF depends on the PDF's structure, content, and format.
+
+============================================================
+Check out the category your document falls then select an appropriate tool.
+
+PyPDF2 – works for text-based PDFs (basic text extraction).
+
+pdfplumber – good for extracting structured tables.
+
+camelot or tabula-py – best for PDFs containing tables.
+
+OCR tools (Tesseract OCR) – for scanned PDFs (image-based).
+
+=======================================================================
+Day 6: SVM + Naive Bayes + KNN + Pipeline
+•	KNN
+•	Distance Metrics
+•	Curse of Dimensionality
+•	SVM
+•	Kernel Trick
+•	Naive Bayes
+•	Gaussian NB
+•	Multinomial NB
+•	Bernoulli NB
+•	Pipeline
+•	GridSearchCV
+•	RandomizedSearchCV listen i have learned this topics so ask me questions on this topics like this is  an my interview one by one and rate it.... this questions we have done before Question 1 
+Why is KNN called a lazy learning algorithm?
+
+KNN is called a lazy learning algorithm because it does not build a model during the training phase. Instead, it simply stores the training data. When a new data point needs to be predicted, it calculates the distance to all training samples, finds the K nearest neighbors, and makes the prediction based on majority voting (classification) or averaging (regression)."
+
+Question 2
+Suppose you have a dataset with 1 million training samples.
+Would you choose KNN for this dataset? Why or why not?
+
+
+I would generally not choose KNN for a dataset with 1 million training samples because KNN stores all training data and, during prediction, calculates the distance from the new sample to every training sample. This makes prediction very slow and memory-intensive. Algorithms like SVM (for suitable dataset sizes) or other scalable models are usually better choices."
+Key point to remember:
+•	Training: Fast (just stores data) 
+•	Prediction: Slow (computes distances to all training points) 
+•	Large dataset: Prediction becomes expensive
+
+Question 3
+Your dataset has these two features:
+•	Age: 25–60 
+•	Salary: ₹20,000–₹20,00,000 
+Should you apply feature scaling before using KNN? Why?
+
+
+Yes, I would apply feature scaling before using KNN because KNN is a distance-based algorithm. If one feature, such as Salary, has a much larger range than another feature like Age, the distance calculation will be dominated by Salary, making Age contribute very little. Scaling ensures that all features contribute fairly to the distance. Common scaling techniques are StandardScaler and MinMaxScaler
+
+
+Question 4
+Why would you choose StandardScaler?
+Don't just name it—explain your reasoning.
+For example:
+•	What does StandardScaler do? 
+•	Why is it a good choice for KNN? 
+•	When would you choose MinMaxScaler instead?
+
+
+I would choose StandardScaler because it standardizes the data using the mean and standard deviation. It transforms the features so they have a mean of 0 and a standard deviation of 1. 
+The main reason for using StandardScaler is that t is a distance-based algorithm. KNN usually calculates distances using Euclidean distance. If one feature has values ranging from 0 to 1000 and another ranges from 0 to 1, the larger-scale feature will dominate the distance calculation, even if it isn't actually more important. Without scaling, the income feature dominates the distance because its values are much larger. After applying StandardScaler, both features contribute more equally, allowing KNN to make fairer comparisons.
+I would choose MinMaxScaler instead when I want all features to be within a fixed range, usually 0 to 1. It's useful for algorithms where bounded inputs are preferred, such as Neural Networks, or when the data doesn't follow a normal distribution and preserving the relative shape of the data is important.
+
+Question 5
+Interviewer:
+Suppose I set:
+•	K = 1 
+•	K = 100 
+What happens in both cases? Explain in terms of overfitting, underfitting, bias, and variance.
+
+When K=1, the model considers only the nearest neighbor, so it captures very specific patterns and noise in the training data. This causes low bias and high variance, leading to overfitting. When K is very large, the model considers too many neighbors, which makes the decision boundary too smooth and ignores local patterns. This causes high bias and underfitting.
+
+
+Question 6 (Distance Metrics)
+Interviewer:
+Explain the difference between Euclidean Distance and Manhattan Distance.
+Also give one real-world example where Manhattan Distance would be preferred over Euclidean Distance.
+
+Euclidean distance calculates the shortest straight-line distance between two points. It is useful when movement can happen in any direction, such as measuring the distance between two locations in a plane. Manhattan distance calculates distance by adding horizontal and vertical movements. It is useful in grid-like environments, such as city blocks or chessboard-like movement, where diagonal movement is not possible.
+
+In a city like New York, where streets are arranged in blocks, a taxi cannot move diagonally through buildings. It has to move along horizontal and vertical streets, so Manhattan distance is more suitable."
+
+Question 7(Curse of Dimensionality)
+Interviewer:
+Explain the Curse of Dimensionality.
+Why does KNN perform poorly when the number of features becomes very large?
+
+The Curse of Dimensionality occurs when the number of features increases significantly. As dimensions increase, data points become sparse, and the distance between points becomes less meaningful. 
+Since KNN depends heavily on distance calculations to find similar points, its performance decreases in high-dimensional spaces. To handle this, we can use feature selection, PCA, or dimensionality reduction techniques.
+
+Question 8(SVM)
+Interviewer:
+Explain SVM (Support Vector Machine) in simple terms.
+Also tell me why SVM is different from a normal classifier like Logistic Regression.
+
+SVM is a supervised machine learning algorithm mainly used for classification. It finds an optimal hyperplane that separates different classes by maximizing the margin between them. The data points closest to the hyperplane are called support vectors, and they determine the position of the boundary. Unlike Logistic Regression is a classification algorithm that predicts the probability of a class (like 0 or 1) using a linear decision boundary, SVM focuses on maximizing the margin and can handle nonlinear data using kernel functions."
+Question 9(SVM)
+Interviewer:
+What is a support vector in SVM?
+And why are support vectors important?
+
+
+"Support vectors are the training data points that are closest to the SVM decision boundary. They are important because they determine the position of the optimal hyperplane and the maximum margin. SVM only depends on these critical points, while other data points have little or no effect on the final boundary.
+
+Question (SVM Kernel Trick)
+Interviewer:
+Suppose your dataset is not linearly separable (for example, one class is inside a circle and another class surrounds it).
+How will SVM handle this problem? Explain the Kernel Trick.
+
+When the dataset is not linearly separable then it uses kernel trick to convert non linearly separable data into high dimension space now it becomes linearly separable without explicitly being computing the transformation, SVM directly computes the similarity between points using the kernel function, which makes the process computationally efficient."
+
+What are the different types of kernels used in SVM?
+Explain when you would use:
+1.	Linear Kernel 
+2.	RBF Kernel 
+3.	Polynomial Kernel 
+
+In SVM, kernels help the algorithm handle non-linear data by transforming the data into a higher-dimensional space. The main types of kernels are Linear, RBF, and Polynomial."
+1. Linear Kernel
+"The Linear Kernel is used when the data is linearly separable, meaning we can separate classes using a straight line or hyperplane. It is also preferred when we have a high-dimensional dataset, such as text classification, because it is faster and works well with many features."
+Example: Spam detection using thousands of word features.
+______________
+2. RBF Kernel (Radial Basis Function)
+"The RBF Kernel is used when the data is not linearly separable and has complex patterns. It creates a non-linear decision boundary by measuring the similarity between data points. It is a common default choice when we don't know the relationship between features."
+Example: Image classification where classes cannot be separated by a straight line.
+______________
+3. Polynomial Kernel
+"The Polynomial Kernel is used when the relationship between features is polynomial or when feature interactions are important. It creates a decision boundary based on polynomial combinations of features."
+Example: Problems where the combination of multiple features affects the output.
+______________
+Short comparison for interview:
+Kernel	When to use
+Linear Kernel	Data is linearly separable or has many features
+RBF Kernel	Data has complex, non-linear patterns (most common choice)
+Polynomial Kernel	Features have polynomial relationships or interactions
+Final interview line:
+"I would start with Linear Kernel for simple or high-dimensional problems, RBF Kernel for complex non-linear datasets, and Polynomial Kernel when I specifically expect feature interactions or polynomial relationships."
+
+Question (Naive Bayes)
+Interviewer:
+Why is Naive Bayes called "Naive" Bayes?
+What is the assumption it makes about the features?
+
+
+======================================================================================
+
+

@@ -1,0 +1,53 @@
+
+1. Python
+
+Begin with fundamentals: datatypes, functions, OOP, and small projects to build confidence.
+Resource: FreeCodeCamp Python Playlist
+   • Python for Beginners – https://www.youtube.com/watch?v=eWRfhZUzrAc&list=PLWKjhJtqVAbnqBxcdjVGgT3uVR10bzTEB&index=2  
+
+2. Git
+
+Understand the basics of version control so you can work like real developers do: commits, branches, and pushes.
+Resource: Git Zero to Hero
+   • Git Tutorial for Beginners: https://www.youtube.com/watch?v=8JJ101D3knE  
+
+3. DSA
+
+Build strong foundations in data structures and algorithms. This helps whether you choose ML or regular Python development.
+Resource: Lucid Programming
+   / lucidprogramming  : https://www.youtube.com/c/LucidProgramming/playlists
+
+4. Mathematics & Statistics
+
+Focus on the essentials: probability, linear algebra, calculus, and key statistical concepts.
+Resource: Khan Academy
+https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbUhZZ0lUYTV6TXp0UG93czJQR2JYSUdVRGd1Z3xBQ3Jtc0trYkxJOElVVzBNaUJ2Nm42cjMxRi1SbldiaURiOVQ0akRYMWdYaXNwMnQ2RGdJNEhpb1lMTFdVdzRTQlFaN2c3RlR4WmZYWGIxaGRvZi1Zc3ZzWWZCVTBaa3B5eHNYNlh2eVE0RHJJMXIyV0F6Q1d4bw&q=https%3A%2F%2Fwww.khanacademy.org%2Fmath%2Fget-ready-for-algebra-i&v=Avl998DiysM
+5. SQL
+
+Learn how to access, organize, and manipulate data with queries, joins, primary keys, foreign keys, and basic functions.
+Resource: W3Schools SQL
+https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqa0dHQkhDNkpxUUdmd2pSdkE5aElPUVM5RHhkUXxBQ3Jtc0ttMy02Z0Z3MU4xUnlVYVJWd204aklLZXpVVUZqY3YyVmhTd2NWNkVQV3pBS3duMG9vbDI5bUdtMEFQaldaMzNWNERPNGJCSDZSN0FId0xLRmZQLXBwRFEyMEZ2OE1kTVJILVhzdHFYUVFwRm4yOVNuRQ&q=https%3A%2F%2Fwww.w3schools.com%2Fsql%2Fsql_intro.asp&v=Avl998DiysM
+
+6. Data Manipulation
+
+This is where real ML workflows begin. Practice cleaning, processing, and visualizing data using NumPy, Pandas, and Matplotlib.
+Resource: Corey Schafer
+   https://www.youtube.com/channel/UCCezIgC97PvUuR4_gbFUs5g/playlists/playlists 
+
+7. Core ML & AI
+
+Learn how machine learning actually works: regression, classification, and essential algorithms.
+Resource: TensorFlow Official Tutorials
+https://www.tensorflow.org/tutorials
+
+8. Advanced ML / Deep Learning
+
+Go beyond basics and explore NLP, computer vision, and ensemble methods to stand out from the competition.
+Resource: ML & DL Advanced Playlist
+   https://www.youtube.com/channel/UCf0WB91t8Ky6AuYcQV0CcLw/playlists/playlists
+
+9. Deployment
+
+Learn how to package and ship your models using simple Docker concepts.
+Resource: Docker for Beginners
+   https://www.youtube.com/watch?v=3c-iBn73dDE  

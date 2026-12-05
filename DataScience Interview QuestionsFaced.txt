@@ -1,0 +1,1683 @@
+1. Who you are + years of experience (5-10 sec)
+
+"Hi, I'm Raj Kumar, and I'm a data science and machine learning professional with about 5 years of experience, currently focused on Generative AI and applied ML."
+
+2. Career arc — where you've worked and what you've grown into (20-25 sec)
+
+"I started my career at Capgemini as a Project Engineer, then moved to wipro and later Infosys, working across ML and data engineering projects. Over time my focus has shifted more and more toward Generative AI — building RAG pipelines, working with LLMs, and integrating them into real business workflows."
+
+3. One or two concrete projects — pick your strongest 1-2 (25-30 sec)
+
+"For example, at Infosys I built a GenAI-powered assistant that helped fraud analysts investigate flagged retailers — it used a RAG pipeline over retailer and transaction data so the assistant could generate grounded, plain-language explanations instead of analysts manually digging through reports. At Wipro, I built a similar knowledge assistant that let support teams query internal policy documents instead of manually searching through them."
+
+4. Technical toolkit, briefly (10 sec)
+
+"My core stack is Python, LangChain, sentence-transformers for embeddings, FAISS and vector databases, and the OpenAI API for generation. I also have a background in traditional ML — classification, anomaly detection — and some MuleSoft/API integration experience from earlier in my career."
+
+5. Close with why you're here / what you're looking for (10 sec)
+
+"Right now I'm looking to go deeper into GenAI-focused roles where I can keep building production-grade LLM applications, which is what drew me to this opportunity."
+
+
+My DataScience Interview Questions
+================================
+
+11-4-2026(Done)
+---------
+CGI			
+1.what are the roles and responsibility
+2.what are model have worked until now.
+3.What are outliers
+4.what are the techniques to find the outliers
+5.how to handel impblance Data set.
+6.what is Bias and varience.
+7.Explain the transformer Architecture
+
+11-4-2026
+---------
+CGI
+1.how many models you have worked until now.
+-----------------------------------------------------------------------------
+2.what are the outliers
+
+Outliers are data points that are significantly different from the rest of the observations in a dataset. They may be unusually high or unusually low compared to other values.
+They can arise due to data entry errors, measurement errors, or genuine rare events. Common detection techniques include the IQR method, Z-score, Modified Z-score, Isolation Forest, and Local Outlier Factor. Depending on the cause and business context, outliers can be removed, capped, transformed, or handled using robust scaling or robust machine learning models such as Random Forest and XGBoost.
+-----------------------------------------------------------------------------
+3.how to identify the outliers.
+
+ Common detection techniques include the IQR method, Z-score, Modified Z-score, Isolation Forest, and Local Outlier Factor.
+
+"The choice of method depends on the data distribution. For normally distributed data, I use the Z-score method and consider observations with an absolute Z-score greater than 3 as outliers. For skewed or non-normal data, I prefer the IQR method, where values below Q1−1.5×IQR or above Q3+1.5×IQR are treated as outliers. I also use box plots for visualization. For high-dimensional datasets where statistical methods are less effective, I use machine learning techniques like Isolation Forest or Local Outlier Factor."
+-----------------------------------------------------------------------------
+4.what is imbalance data set
+An imbalanced dataset is a dataset where the number of observations in one class is significantly higher than the number of observations in another class.
+ It commonly occurs in problems like fraud detection, medical diagnosis, spam detection, and defect detection. The main challenge is that a model can achieve high accuracy by predicting only the majority class while performing poorly on the minority class.
+
+This is a common problem in classification tasks because machine learning models can become biased toward the majority class.
+-----------------------------------------------------------------------------
+5.how to Handle imbalance data set
+I first examine the class distribution using value counts and visualizations. Depending on the problem, I may use undersampling, oversampling, SMOTE(Synthetic Minority Over-sampling Technique), or class weights. For evaluation, I focus on precision, recall, F1-score, ROC-AUC.
+-----------------------------------------------------------------------------
+6.Biase and variance
+Bias and Variance are two types of errors that affect a machine learning model's ability to generalize to new data. Understanding the bias-variance tradeoff is one of the most important interview topics.
+
+What is Bias?
+
+Bias is the error caused by making overly simple assumptions about the data.
+
+A high-bias model is too simple.
+It cannot capture the underlying patterns in the data.
+This leads to underfitting.
+
+What is Variance?
+
+Variance is the error caused by a model being too sensitive to the training data.
+
+A high-variance model learns not only the true patterns but also the noise.
+This leads to overfitting.
+
+Bias is the error caused by overly simplistic assumptions in a machine learning model. A high-bias model underfits the data, resulting in high errors on both the training and test sets. Variance is the error caused by a model being too sensitive to the training data. A high-variance model overfits, achieving low training error but poor performance on unseen data. The goal is to achieve a balance between bias and variance, known as the bias-variance tradeoff, to build a model that generalizes well. Techniques like increasing model complexity can reduce bias, while regularization, cross-validation, and collecting more data can help reduce variance.
+-----------------------------------------------------------------------------
+4.Transformer architecture
+How Transformers Work
+
+1. Self Attention Mechanism
+The self attention mechanism allows transformers to determine which words in a sentence are most relevant to each other. This is done using a scaled dot-product attention approach
+Each word in a sequence is mapped to three vectors:
+Query (Q)
+Key (K)
+Value (V)
+Attention scores are computed as: 4
+Attention(Q,K,V)=softmax(QKTdk)V
+Attention(Q,K,V)=softmax(dkQKT)V
+These scores determine how much attention each word should pay to others.
+2. Multi-Head Attention
+Instead of one attention mechanism, transformers use multiple attention heads running in parallel. Each head captures different relationships or patterns in the data, enriching the model’s understanding.
+
+3. Positional Encoding
+Unlike RNNs, transformers lack an inherent understanding of word order since they process data in parallel. To solve this problem Positional Encodings are added to token embeddings providing information about the position of each token within a sequence.
+
+4. Position-wise Feed-Forward Networks
+The Feed-Forward Networks consist of two linear transformations with a ReLU activation. It is applied independently to each position in the sequence.This transformation helps refine the encoded representation at each position.
+Mathematically:
+FFN(x)=ReLU(xW1+b1)W2+b2
+​
+5. Add & Norm (Residual Connections and Layer Normalization)
+Each sub-layer in the transformer (such as self-attention and feed-forward networks) is followed by an Add & Norm step.
+Residual Connection (Add): The input of a layer is added to its output. This helps in preserving information and prevents vanishing gradients in deep networks.
+Layer Normalization (Norm): The combined output is normalized to stabilize training and improve convergence.
+This structure ensures better gradient flow and allows training of deep transformer models efficiently.
+
+6. Embeddings
+Transformers cannot work with raw words as they need numbers. So, each input token (word or subword) is converted into a vector, called an embedding.
+Both encoder input tokens and decoder input tokens are converted into embeddings.
+These embeddings are trainable, meaning the model learns the best numeric representation for each token.
+The same weight matrix is shared for Encoder embeddings, Decoder embeddings and the final linear layer before softmax
+The embeddings are scaled by model to keep values stable before adding positional encoding.
+
+7. Encoder-Decoder Architecture
+The encoder-decoder structure is key to transformer models. The encoder processes the input sequence into a vector, while the decoder converts this vector back into a sequence. Each encoder and decoder layer includes self-attention and feed-forward layers.
+
+==============================================================================
+
+
+
+16-4-2026
+---------
+LLoyds
+1.What are the chalanges when you r woking the AI/ML project
+2.where you can fetch the details of the customer data related to the project
+3.what are the models have you used in your project
+---------------------------------------------------------
+4.parameters of the Descion tree
+
+criterion	Split quality (Gini/Entropy)->Gini measures misclassification probability, Entropy measures information gain.
+max_depth	Maximum depth of tree
+min_samples_split	Minimum samples required to split a node
+min_samples_leaf	Minimum samples required in a leaf
+max_features	Features considered at each split
+max_leaf_nodes	Maximum number of leaf nodes
+splitter	Best or random split selection
+class_weight	Handle class imbalance
+random_state	Reproducibility
+ccp_alpha	Cost-complexity pruning
+--------------------------------------------------------
+5.Logistic regression how u used in the classification algo.
+Logistic Regression is a supervised machine learning algorithm used for classification problems. Unlike Linear Regression, which predicts continuous values, Logistic Regression predicts the probability that an observation belongs to a particular class. It first computes a linear combination of the input features and then applies the sigmoid function to convert the output into a probability between 0 and 1.
+------------------------------------------
+6.sigmoid function equation 
+p= 1/1+e(power)-y
+---------------------------------------------
+7.how will you evaluate your model performance
+To evaluate a machine learning model, I first identify whether it is a classification or regression problem. For classification, I start with the confusion matrix and evaluate metrics such as accuracy, precision, recall, F1-score, and ROC-AUC. If the dataset is imbalanced, I focus more on precision, recall, F1-score, and PR-AUC rather than accuracy. For regression, I use metrics like MAE, RMSE, and R² score. I also validate the model on unseen test data and use K-Fold Cross-Validation to ensure the model generalizes well. Finally, I compare training and testing performance to detect overfitting or underfitting.
+----------------------------------------------------------
+8.how to handle the imbalance data
+I first examine the class distribution using value counts and visualizations. Depending on the problem, I may use undersampling, oversampling, SMOTE, or class weights. For evaluation, I focus on precision, recall, F1-score, ROC-AUC.
+----------------------------------------------------------
+9.how evaluation metrics for the model
+
+1. For Classification Models
+Step 1: Use a Confusion Matrix
+Actual / Predicted	Positive	Negative
+Positive	TP (True Positive)	FN (False Negative)
+Negative	FP (False Positive)	TN (True Negative)
+
+Accuracy
+
+Measures the proportion of correct predictions.
+
+Accuracy=TP+TN/TP+TN+FP+FN
+
+Precision:-
+
+Measures how many predicted positives are actually positive.
+
+Precision=TP/TP+FP
+
+Recall (Sensitivity)
+
+Measures how many actual positives are correctly identified.
+
+Recall=TP/TP+FN
+
+F1-Score
+
+Balances Precision and Recall.
+F1=2×Precision×Recall​/Precision+Recall
+
+ROC-AUC
+
+Measures how well the model distinguishes between classes across different thresholds.
+
+AUC = 1 → Perfect model
+AUC = 0.5 → Random guessing
+
+Useful for comparing classification models.
+
+PR-AUC (Precision-Recall AUC)
+
+Preferred when the positive class is rare (e.g., fraud detection).
+
+2. For Regression Models
+MAE (Mean Absolute Error) = 1/n sum|y-y^|
+MSE (Mean Squared Error)  =1/n sum(y-y^)pow(2)
+RMSE (Root Mean Squared Error) = sq root(MSE)
+R² Score (Coefficient of Determination)
+
+R² = 1- sum(y-y^)²
+ 	---------
+	sum(y-y bar)²
+	​
+
+
+Use when: False Positives are costly.
+	​
+-------------------------------------------------
+10.formal for precission and recall
+Measures how many predicted positives are actually positive.
+Precision=TP/TP+FP
+
+Recall (Sensitivity)
+
+Measures how many actual positives are correctly identified.
+
+Recall=TP/TP+FN
+------------------------------------------------------
+11.what is backword propagation in DL
+Backpropagation (Backward Propagation of Errors) is the algorithm used to train neural networks. It updates the weights of the network by propagating the prediction error backward from the output layer to the input layer.
+=========================================================
+
+21-4-2026
+---------
+1.what are chalanges when you r woking the AI/ML project
+-------------------------------------------------------
+2.chategrical to numerical encdoers
+
+Converting categorical data to numerical data is called categorical encoding. Machine learning algorithms cannot work directly with text values like "Male" or "Red", so we convert them into numbers.
+1. Label Encoding ⭐
+
+Assigns an integer to each category.
+
+Example:
+
+Color	Encoded
+Red	0
+Blue	1
+Green	2
+
+Python:
+
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+
+df['Color'] = le.fit_transform(df['Color'])
+When to Use
+Ordinal data
+Target variable (class labels)
+Limitation
+
+For nominal data, the model may incorrectly assume an order (e.g., Green > Blue > Red).
+
+2. One-Hot Encoding ⭐⭐⭐ (Most Common)
+
+Creates a separate binary column for each category.
+
+Example:
+
+Color
+Red
+Blue
+Green
+
+After encoding:
+
+Red	Blue	Green
+1	0	0
+0	1	0
+0	0	1
+
+Python:
+
+pd.get_dummies(df['Color'])
+
+or
+
+from sklearn.preprocessing import OneHotEncoder
+When to Use
+Nominal categorical variables
+Low-cardinality features (few unique values)
+Limitation
+
+If there are many categories, it creates many columns (high dimensionality).
+
+3. Ordinal Encoding
+
+Used when categories have a meaningful order.
+
+Example:
+
+Education	Encoded
+School	1
+Graduate	2
+Post Graduate	3
+PhD	4
+
+Python:
+
+from sklearn.preprocessing import OrdinalEncoder
+
+encoder = OrdinalEncoder()
+
+df[['Education']] = encoder.fit_transform(df[['Education']])
+
+4. Binary Encoding
+
+Useful when a feature has many unique categories.
+
+Example:
+
+City	Label	Binary
+Delhi	1	001
+Mumbai	2	010
+Chennai	3	011
+
+Produces fewer columns than One-Hot Encoding.
+
+5. Frequency Encoding
+
+Replace each category with its frequency.
+
+Example:
+
+City	Frequency
+Delhi	500
+Mumbai	300
+Chennai	100
+
+Useful for high-cardinality features.
+
+6. Count Encoding
+
+Similar to Frequency Encoding, but uses raw counts.
+
+7. Target Encoding (Mean Encoding)
+
+Replace each category with the mean value of the target.
+
+Example:
+
+City	Average Salary
+Hyderabad	65000
+Delhi	55000
+Chennai	45000
+
+Useful for:
+
+High-cardinality features
+Tree-based models
+
+Caution: Can cause data leakage if not applied correctly (it should be computed only from the training data, often with cross-validation).
+
+8. Hash Encoding
+
+Uses a hash function to map categories into a fixed number of columns.
+
+Useful for:
+
+Very large datasets
+Features with thousands of unique categories
+
+Categorical encoding is the process of converting categorical variables into numerical values so that machine learning algorithms can process them. The choice of encoding depends on the type of categorical data. For ordinal data, where categories have a natural order, I use Label Encoding or Ordinal Encoding. For nominal data, I prefer One-Hot Encoding because it does not introduce an artificial order. If a feature has a large number of unique categories, I consider techniques like Binary Encoding, Frequency Encoding, or Target Encoding to reduce dimensionality while preserving useful information. The encoding technique should always be chosen based on the feature type, the number of unique categories, and the machine learning algorithm being used.
+-----------------------------------------------
+3.differe b/w one hot encoder  and lable encoder
+1. Label Encoding ⭐
+
+Assigns an integer to each category.
+
+Example:
+
+Color	Encoded
+Red	0
+Blue	1
+Green	2
+
+Python:
+
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+
+df['Color'] = le.fit_transform(df['Color'])
+When to Use
+Ordinal data
+Target variable (class labels)
+Limitation
+
+For nominal data, the model may incorrectly assume an order (e.g., Green > Blue > Red).
+
+2. One-Hot Encoding ⭐⭐⭐ (Most Common)
+
+Creates a separate binary column for each category.
+
+Example:
+
+Color
+Red
+Blue
+Green
+
+After encoding:
+
+Red	Blue	Green
+1	0	0
+0	1	0
+0	0	1
+
+Python:
+
+pd.get_dummies(df['Color'])
+
+or
+
+from sklearn.preprocessing import OneHotEncoder
+When to Use
+Nominal categorical variables
+Low-cardinality features (few unique values)
+Limitation
+
+If there are many categories, it creates many columns (high dimensionality).
+
+4.what are models have worked.
+-----------------------------------------------
+5.Performance of the model
+Model performance refers to how well a machine learning model makes predictions on unseen data. A good model should not only fit the training data but also generalize well to new data.
+1.confusion matrix(classification)
+2.Mean absluate error(regression)
+--------------------------------------
+6.Explain about decission tree and Random forest
+A Decision Tree is a supervised learning algorithm used for both classification and regression. It works by recursively splitting the data based on the feature that provides the best separation, using criteria such as Gini Index or Entropy for classification. Each internal node represents a decision, and each leaf node represents the final prediction. Decision Trees are easy to interpret but tend to overfit because they learn the training data very closely.
+
+A Random Forest is an ensemble of multiple Decision Trees. It builds each tree using a bootstrap sample of the training data and considers only a random subset of features at each split. For classification, it combines predictions using majority voting, while for regression it averages the predictions. This randomness reduces variance and overfitting, making Random Forest generally more accurate and robust than a single Decision Tree. The main trade-off is that Random Forest is less interpretable and requires more computational resources.
+-----------------------------------------------------------------------
+7.how to deploye the ML model and is it cloud or on permises
+Once my machine learning model is trained and validated, I save it using Joblib or Pickle. Then I expose it through a REST API using FastAPI or Flask so other applications can send prediction requests. To ensure portability, I package the application in a Docker container. Depending on the organization's infrastructure, I deploy it either on cloud platforms such as AWS SageMaker, Azure Machine Learning, or Google Vertex AI, or on an on-premises server using Docker and Kubernetes. After deployment, I continuously monitor the model for latency, accuracy, data drift, and concept drift. If the model's performance declines, I retrain it with updated data and redeploy the new version.
+Collect Data
+      │
+      ▼
+Data Preprocessing
+      │
+      ▼
+Train Model
+      │
+      ▼
+Evaluate Model
+      │
+      ▼
+Save Model (.pkl/.joblib)
+      │
+      ▼
+Create REST API (Flask/FastAPI)
+      │
+      ▼
+Docker Container
+      │
+      ▼
+Deploy (Cloud or On-Premises)
+      │
+      ▼
+Monitor Performance
+      │
+      ▼
+Retrain if Needed
+-------------------------------------------------------------------
+8.what is NLP, Explain the NLP
+Natural Language Processing (NLP) is a branch of Artificial Intelligence (AI) that enables computers to understand, interpret, generate, and interact with human language such as English, Hindi, Telugu, etc.
+
+In simple words:
+
+NLP allows machines to read, understand, analyze, and generate human language.
+                Raw Text
+                   │
+                   ▼
+         Text Preprocessing
+                   │
+                   ▼
+        Feature Extraction
+                   │
+                   ▼
+         Train ML/DL Model
+                   │
+                   ▼
+             Prediction
+Step 1: Text Collection
+
+Collect text from:
+
+Emails
+Tweets
+Reviews
+PDF documents
+Websites
+Chat messages
+
+Example:
+
+"I love this mobile phone!"
+
+Step 2: Text Preprocessing
+
+Raw text contains noise, so we clean it.
+
+a) Lowercasing
+"I LOVE INDIA"
+
+↓
+
+"i love india"
+b) Remove Punctuation
+Hello!!!
+
+↓
+
+Hello
+
+c) Remove Numbers
+Phone123
+
+↓
+
+Phone
+
+d) Tokenization
+
+Split text into words.
+
+"I love NLP"
+
+↓
+
+["I","love","NLP"]
+
+e) Remove Stop Words
+
+Stop words are common words that add little meaning.
+
+Example:
+
+I am learning NLP
+
+↓
+
+learning NLP
+
+Stop words include:
+
+is
+am
+are
+the
+a
+an
+of
+to
+in
+
+f) Stemming
+
+Reduces words to their root form.
+
+Examples:
+
+playing
+played
+plays
+
+↓
+
+play
+
+Algorithms:
+
+Porter Stemmer
+Snowball Stemmer
+g) Lemmatization
+
+Produces the dictionary (base) form of a word.
+
+Examples:
+
+better
+
+↓
+
+good
+running
+
+↓
+
+run
+
+Lemmatization is generally more accurate than stemming because it uses vocabulary and grammar rules.
+
+Step 3: Convert Text into Numbers
+
+Machine learning algorithms require numerical input.
+
+Methods include:
+
+1. Bag of Words (BoW)
+
+Counts the frequency of words.
+
+Example:
+
+I love AI
+
+I love ML
+
+Vocabulary:
+
+I Love AI ML
+
+Feature matrix:
+
+Sentence	I	Love	AI	ML
+I love AI	1	1	1	0
+
+I love ML	1	1	0	1
+
+2. TF-IDF (Term Frequency–Inverse Document Frequency)
+
+Gives more importance to informative words and less to common words.
+
+Example:
+
+the
+the
+the
+AI
+
+"The" receives a low weight, while "AI" receives a higher weight.
+3. Word Embeddings
+
+Represent words as dense vectors.
+
+Popular methods:
+
+Word2Vec
+GloVe
+FastText
+
+Example:
+
+King → [0.23, 0.56, ...]
+Queen → [0.21, 0.60, ...]
+
+Words with similar meanings have similar vectors.
+4. Contextual Embeddings (Modern NLP)
+
+Generated by transformer models.
+
+Examples:
+
+BERT
+RoBERTa
+GPT
+T5
+
+These embeddings capture the meaning of a word based on its context.
+Step 4: Train the Model
+
+Traditional ML algorithms:
+
+Logistic Regression
+Naive Bayes
+SVM
+Random Forest
+
+Deep Learning models:
+
+RNN
+LSTM
+GRU
+Transformers (BERT, GPT)
+Step 5: Prediction
+
+Example:
+
+Input:
+
+"The product is amazing."
+
+Prediction:
+
+Positive Sentiment
+Natural Language Processing (NLP) is a branch of Artificial Intelligence that enables computers to understand, interpret, and generate human language. The typical NLP pipeline starts with collecting text data, followed by preprocessing steps such as lowercasing, tokenization, stop-word removal, and stemming or lemmatization. The cleaned text is then converted into numerical features using techniques like Bag of Words, TF-IDF, Word2Vec, or contextual embeddings from transformer models such as BERT. These features are used to train machine learning or deep learning models for tasks like sentiment analysis, spam detection, machine translation, text summarization, and chatbots. Modern NLP systems primarily rely on transformer-based architectures because they capture context much more effectively than traditional methods.
+----------------------------------------------------------
+9.waht are ways to convert the text to vectors in NLP(Bow,Tf-IDf)
+Converting text into vectors (numerical representations) is called Text Vectorization or Text Embedding. Since machine learning models cannot process raw text, we convert text into numerical vectors.
+
+This is one of the most frequently asked NLP interview questions.
+Methods to Convert Text into Vectors
+1. Bag of Words (BoW) ⭐
+
+The simplest vectorization technique.
+
+It creates a vocabulary of all unique words and counts how many times each word appears in a document.
+
+Example
+
+Documents:
+
+D1: I love AI
+D2: I love Machine Learning
+
+Vocabulary:
+
+[I, Love, AI, Machine, Learning]
+
+Vectors:
+
+Document	I	Love	AI	Machine	Learning
+D1	1	1	1	0	0
+D2	1	1	0	1	1
+Advantages
+Easy to implement
+Fast
+Disadvantages
+Ignores word order
+Doesn't capture meaning
+Produces sparse vectors
+2. TF-IDF (Term Frequency-Inverse Document Frequency) ⭐⭐⭐
+
+Improves upon Bag of Words.
+
+Instead of simple counts, it assigns higher weights to important words and lower weights to common words.
+
+Example:
+
+the
+the
+the
+AI
+
+"The" gets a very low weight because it appears everywhere.
+
+"AI" gets a higher weight because it is more informative.
+
+Advantages
+Better than Bag of Words
+Reduces importance of common words
+Disadvantages
+Still ignores context and word order
+
+3. N-Grams
+
+Instead of considering one word at a time, N-grams consider sequences of words.
+
+Example:
+
+Sentence:
+
+I love NLP
+Unigrams
+I
+Love
+NLP
+Bigrams
+I Love
+Love NLP
+Trigrams
+I Love NLP
+
+Useful for capturing short phrases.
+
+4. Word2Vec ⭐⭐⭐
+
+A neural network-based embedding technique developed by Google.
+
+Each word is represented by a dense vector.
+
+Example:
+
+King → [0.21, -0.43, 0.89, ...]
+Queen → [0.20, -0.40, 0.91, ...]
+
+Words with similar meanings have similar vectors.
+
+Two architectures:
+
+CBOW (Continuous Bag of Words)
+Skip-Gram
+Advantages
+Captures semantic relationships
+Dense vectors
+Lower dimensionality
+Disadvantages
+One vector per word (context-independent)
+
+For example, "bank" has the same vector whether it means a financial institution or a river bank.
+
+5. GloVe (Global Vectors)
+
+Developed by Stanford.
+
+Uses global word co-occurrence statistics from the entire corpus.
+
+Example:
+
+King - Man + Woman ≈ Queen
+
+Advantages:
+
+Better captures semantic relationships than Word2Vec in many cases.
+6. FastText
+
+Developed by Meta (Facebook).
+
+Represents words using character n-grams.
+
+Example:
+
+Playing
+Player
+Played
+
+All share common character sequences.
+
+Advantages:
+
+Handles unknown words better
+Good for morphologically rich languages
+7. Doc2Vec
+
+Instead of generating vectors for words, it generates a vector for an entire document.
+
+Useful for:
+
+Document classification
+Recommendation systems
+
+8. BERT Embeddings ⭐⭐⭐⭐
+
+Uses the Transformer architecture.
+
+Unlike Word2Vec, the meaning of a word depends on its context.
+
+Example:
+
+Sentence 1:
+
+I deposited money in the bank.
+
+Sentence 2:
+
+The fisherman sat on the bank.
+
+Word2Vec gives the same vector for bank.
+
+BERT generates different vectors because it understands the context.
+
+Advantages:
+
+Context-aware
+State-of-the-art for many NLP tasks
+9. GPT Embeddings
+
+Generated using GPT models.
+
+Used for:
+
+Semantic search
+Retrieval-Augmented Generation (RAG)
+Recommendation systems
+Similarity search
+
+These embeddings capture the semantic meaning of sentences or documents.
+
+Which Method Should You Use?
+Scenario	Recommended Method
+Simple text classification	TF-IDF
+Spam detection	TF-IDF or Bag of Words
+Sentiment analysis	BERT
+Chatbots	BERT / GPT
+Semantic search	BERT or GPT Embeddings
+RAG applications	GPT Embeddings or other transformer embeddings
+Recommendation systems	BERT or GPT Embeddings
+Interview Answer (2 Minutes)
+
+There are several ways to convert text into numerical vectors in NLP. Traditional methods include Bag of Words, which represents text using word counts, and TF-IDF, which assigns higher weights to important words while reducing the impact of common words. N-grams capture short sequences of words to preserve limited word order. More advanced embedding techniques include Word2Vec, GloVe, and FastText, which generate dense vector representations and capture semantic relationships between words. Modern NLP primarily uses transformer-based embeddings such as BERT and GPT embeddings, which are context-aware and generate different vector representations for the same word depending on its meaning in a sentence. For simple machine learning tasks, TF-IDF is often sufficient, while for applications like semantic search, question answering, chatbots, and RAG systems, transformer embeddings are the preferred choice.
+--------------------------------------------------------------
+10.how to handle missing values 
+| Situation                          | Recommended Method           |
+| ---------------------------------- | ---------------------------- |
+| Few missing rows                   | Remove rows                  |
+| Column with >70–80% missing values | Drop the column              |
+| Numerical, normal distribution     | Mean                         |
+| Numerical, skewed or with outliers | Median                       |
+| Categorical                        | Mode                         |
+| Time-series                        | Forward Fill / Backward Fill |
+| Complex datasets                   | KNN or Iterative Imputation  |
+
+--------------------------------------------------------------------------				
+11.what is the difference b/w AI
+12.what technologes in DeepLerning(ANN,CNN,RNN)
+13.Activation function in DL and its ranges
+
+
+30-4-2026
+---------
+1.Explain about you project
+2.what are the LLM have worked and which project (gemini ,llama,gpt,deepseak,)
+3.How LLM works
+4.what happends when the transformers, 
+5.Expalin about the Transformer architecture
+6.Difference b/w LLM and Transformer(berth)
+A Transformer is a deep learning architecture introduced in the "Attention Is All You Need" paper. It uses mechanisms such as self-attention, multi-head attention, positional encoding, and feed-forward networks to efficiently process sequences. An LLM, or Large Language Model, is a model built using the Transformer architecture and trained on massive amounts of text data with billions of parameters. The Transformer defines how the model is structured, while the LLM is the fully trained model capable of tasks such as text generation, summarization, translation, question answering, and code generation. In simple terms, the Transformer is the architecture, and the LLM is the trained application of that architecture.
+
+7-5-2026
+--------
+1.How LLM works
+2.how Transformer's works
+3.Attenstion (self attenction,multihead attenction)
+----------------------------------------------------------
+4.what is RAG and LLM
+An LLM, or Large Language Model, is a Transformer-based model trained on massive text datasets to understand and generate natural language. It can perform tasks such as question answering, summarization, translation, and code generation. However, an LLM is limited to the knowledge it learned during training and may produce hallucinations or lack access to private or recent information.
+
+RAG, or Retrieval-Augmented Generation, enhances an LLM by connecting it to an external knowledge source. Documents are split into chunks, converted into embeddings, and stored in a vector database. When a user asks a question, the system retrieves the most relevant chunks using similarity search and provides them to the LLM as context. The LLM then generates an answer based on this retrieved information. RAG is widely used in enterprise chatbots because it provides accurate, up-to-date, and company-specific answers without retraining the language model.
+-------------------------------------------------------------
+5.what are embedding or vectors
+An embedding is a numerical vector representation of text (or images, audio, etc.) that captures its semantic meaning.
+
+In simple terms:
+Embeddings convert words, sentences, or documents into lists of numbers (vectors) so that computers can understand and compare their meanings.
+
+An embedding is a dense numerical vector representation of text that captures its semantic meaning. Since machine learning models cannot process raw text directly, words, sentences, or documents are converted into vectors using embedding models such as Word2Vec, GloVe, BERT, or Sentence Transformers. Semantically similar texts have similar vector representations, allowing operations like semantic search and recommendation. In RAG systems, documents are split into chunks, converted into embeddings, and stored in a vector database. When a user submits a query, the query is also converted into an embedding, and similarity search retrieves the most relevant document chunks. These retrieved chunks are then passed to the LLM to generate an accurate, context-aware response.
+-------------------------------------------------------------------------
+6.what is chunking.
+Chunking is the process of splitting a large document into smaller, meaningful pieces (chunks) before converting them into embeddings and storing them in a vector database.
+
+Simple Definition
+
+Chunking is the process of breaking large documents into smaller, manageable pieces so that relevant information can be retrieved efficiently.
+--------------------------------------------------------------------------
+7.what transformer have used for chunking
+Chunking itself is a preprocessing step and usually does not require a Transformer model. Methods like fixed-size chunking, recursive chunking, and sentence-based chunking simply split text based on characters, tokens, paragraphs, or sentences. However, semantic chunking uses Transformer-based embedding models such as Sentence-BERT, MPNet, or BGE to generate embeddings for sentences. By comparing these embeddings, the system groups semantically related sentences into meaningful chunks, which improves retrieval quality in RAG systems.
+-----------------------------------------------------------------------
+8.python question arrange list in a increment orger [-5,-9,-2,5,3,9,7]
+
+ls = [-5, -9, -2, 5, 3, 9, 7]
+
+n = len(ls)
+
+for i in range(n):
+    for j in range(i + 1, n):
+        if ls[i] > ls[j]:
+            ls[i], ls[j] = ls[j], ls[i]
+
+print(ls)
+
+9.Biase and varience Tradeoff
+==========================================================================
+
+12-5-2026
+---------
+1.Explain about project
+---------------------------------------------------.
+2.how you deploye you model and evaluate the models
+After training the model, I first evaluate it using appropriate metrics. For classification problems, I use Accuracy, Precision, Recall, F1-score, ROC-AUC, and a Confusion Matrix. For regression problems, I use MAE, RMSE, and R² Score. I also perform cross-validation and compare training and testing performance to detect overfitting or underfitting.
+
+Once the model meets the required performance, I save it using Joblib or Pickle, build a REST API using FastAPI or Flask, and containerize the application with Docker. I then deploy it to a cloud platform such as AWS SageMaker, Azure Machine Learning, or Google Vertex AI. After deployment, I continuously monitor latency, resource utilization, error rates, and data or concept drift. If the model's performance degrades, I retrain, validate, and redeploy the updated model.
+------------------------------------------------------
+3.How u handle missing values.
+---------------------------------------------------------
+4.Curse of dimensality
+The "Curse of Dimensionality" refers to the challenges and inefficiencies that arise when
+working with high-dimensional data. As the number of features (dimensions) increases, data
+becomes sparse, making it difficult for machine learning models to learn patterns effectively.
+-----------------------------------------------------------
+5.Training time and real time inferences
+Training is the phase where the machine learning model learns patterns from historical data by repeatedly performing forward propagation, calculating the loss, applying backpropagation, and updating its weights over multiple epochs. This process is computationally intensive and may require GPUs or TPUs, especially for deep learning models.
+
+Inference is the phase where the trained model is used to make predictions on new, unseen data. During inference, the model performs only a forward pass using the learned weights, without updating them. This makes inference much faster and suitable for real-time applications such as fraud detection, recommendation systems, chatbots, and loan approval systems.
+
+6.L1 and L2 regularization
+7.How to evaluat the model performance
+8.explain about the cross valaidation
+9.Hyperparameter tuning
+Hyperparameter tuning is the process of finding the best set of hyperparameter values for a machine learning model to achieve the best performance.
+| Algorithm     | Hyperparameters                              |
+| ------------- | -------------------------------------------- |
+| Decision Tree | `max_depth`, `min_samples_split`             |
+| Random Forest | `n_estimators`, `max_depth`, `max_features`  |
+| XGBoost       | `learning_rate`, `max_depth`, `n_estimators` |
+| KNN           | `k` (number of neighbors)                    |
+| SVM           | `C`, `kernel`, `gamma`                       |
+
+-----------------------------------------------------------------------------
+
+10.GrideSearchCV and RandomSearchCV
+2. GridSearchCV (Grid Search Cross-Validation)
+GridSearchCV exhaustively searches over all possible
+hyperparameter combinations provided in a predefined grid.
+Example
+If tuning C and gamma for an SVM:
+0.1  0.001
+0.1  0.01
+0.1 0.1
+GridSearchCV evaluates all possible combinations
+
+Randomly samples combinations instead of testing all of them.
+
+Example:
+
+Instead of testing all 100 combinations, test 20 random ones.
+
+Advantages
+Faster than Grid Search.
+Works well with large search spaces.
+Disadvantages
+May miss the absolute best combination.
+
+11.as the number of hyperparameter differs for GrideSearchCV and RandomSearchCV
+----------------------------------------------------
+12.how to handle higly imbalance data set.
+1. Random Oversampling ⭐
+
+Increase the minority class by duplicating existing samples.
+
+Before:
+
+No Default	Default
+9500	500
+
+After Oversampling:
+
+No Default	Default
+9500	9500
+
+2. Random Undersampling ⭐
+
+Reduce the majority class by removing some of its samples.
+
+Before:
+
+No Default	Default
+9500	500
+
+After:
+
+No Default	Default
+500	500
+
+3. SMOTE (Synthetic Minority Over-sampling Technique) ⭐⭐⭐
+
+Instead of duplicating minority samples, SMOTE creates synthetic (new) minority examples.
+
+Example:
+
+Minority samples:
+
+Point A
+
+Point B
+
+SMOTE generates a new point between them:
+
+Point A ---- New Synthetic Point ---- Point B
+
+5. Class Weighting ⭐⭐⭐
+
+Instead of changing the data, assign a higher penalty to mistakes on the minority class.
+
+Example:
+
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(class_weight="balanced")
+
+Supported by algorithms like:
+
+Logistic Regression
+Decision Trees
+Random Forest
+SVM
+Advantages
+No duplication or deletion of data
+Often effective with large datasets
+
+6. Ensemble Methods
+Examples:
+
+Balanced Random Forest
+EasyEnsemble
+XGBoost with scale_pos_weight
+
+These methods are designed to work better with imbalanced datasets.
+--------------------------------------------------------
+13.Accuracy for a imbalance data set
+Accuracy is generally not a suitable metric for imbalanced datasets because it can be misleading. For example, in a fraud detection dataset where 99% of transactions are legitimate, a model that predicts every transaction as legitimate would achieve 99% accuracy but fail to detect any fraud. Therefore, for imbalanced datasets, I prefer metrics such as Precision, Recall, F1-score, ROC-AUC, and especially Precision-Recall AUC when the positive class is rare. The choice of metric depends on the business problem—for example, Recall is critical in medical diagnosis and fraud detection because missing positive cases can have serious consequences.
+-----------------------------------------------
+14.what is precission and recall explain
+------------------------------------------------
+15.explain the model performance degradiations
+Model performance degradation is the decline in a machine learning model's predictive performance after deployment. It typically occurs because the production data changes over time or the relationship between input features and the target variable evolves. The two most common causes are data drift, where the input data distribution changes, and concept drift, where the relationship between features and the target changes. Other causes include poor data quality, seasonality, and inconsistent preprocessing pipelines. To detect degradation, I monitor metrics such as Precision, Recall, F1-score, ROC-AUC, and compare production data with training data for drift. If performance drops, I investigate the root cause, retrain the model using recent data, validate it, version it, and redeploy it while continuing to monitor its performance.
+---------------------------------------------
+16.model versioning
+Model versioning is the process of managing and tracking different versions of trained machine learning models. Each version includes the model artifact, training dataset version, preprocessing steps, hyperparameters, evaluation metrics, and metadata. It helps teams reproduce results, compare experiments, roll back to a previous model if a newer one performs poorly, and collaborate effectively. In production environments, tools such as MLflow, DVC, and SageMaker Model Registry are commonly used to manage model versions.
+-------------------------------------------------
+17. model performance
+
+
+27-5-2026
+---------
+Bot interview
+1.what are chalanges u face when working in AI/ML
+2.how are API working or 
+3.how do implement role base and access based end points
+4.
+
+
+30-5-2026
+wipro bot interview(not AI/ML interview ,its Python RestAPI)
+
+****************************************************
+
+1-6-2026
+-------
+Altimetrik
+1.explain about you recent project or AI/ML project
+2.what is you role in the project
+--------------------------------------------------
+3.how to impove the retrive quality in the RAG system
+To improve retrieval quality in a RAG system, I optimize chunking, use high-quality embeddings, combine vector and keyword search with hybrid retrieval, apply metadata filters, rewrite queries when needed, rerank retrieved chunks, and continuously evaluate retrieval using metrics such as Recall@K and MRR.
+"Chunk → Embed → Hybrid Search → Filter → Rerank → LLM"
+------------------------------------------------------------
+4.what happen when we query irrlevent question to the LLM
+When an irrelevant question is asked, the behavior depends on the system. In a standalone LLM, the model may answer based on its training data or, in some cases, hallucinate if it lacks the required knowledge. In a RAG system, the retriever first searches the knowledge base. If no relevant documents are found or the similarity score is below a predefined threshold, the system should avoid generating an unsupported answer. Instead, it should return a fallback response such as, "I couldn't find relevant information in the knowledge base," ask the user to rephrase the question, or suggest related topics. This approach reduces hallucinations and improves the reliability of the system.
+------------------------------------------------------------
+5.what are the difference b/w the ML and LLM's
+Machine Learning is a broad field of AI where models learn patterns from data to make predictions or decisions for specific tasks, such as classification or regression. Large Language Models are a specialized type of deep learning model built on the Transformer architecture and trained on massive text datasets to understand and generate human language. Traditional ML typically works with structured data and often requires feature engineering, whereas LLMs work primarily with text and automatically learn language representations during pretraining. ML models usually produce labels or numeric predictions, while LLMs generate natural language responses. In practice, ML is commonly used for structured prediction problems, whereas LLMs are used for conversational AI, summarization, translation, and other language-based applications.
+6.How LLM work's
+7.Biase and Varience trade off
+8.what are the types of ML's(supervise,unsupervise)
+9.explain all type of ML's(supervise,unsupervise)
+10.what are the mode availeble in ML
+11.Differenc b/w Logic and Liner regressor
+12.Differnce b/w LangChain and LangGraph
+
+
+*********************************************************************
+3-6-2026
+Persistence
+-----------
+1.Tell me about recently worked project
+2.2nd recently worked project
+------------------------------------------
+3.How to detect the anomaly detection
+Anomaly detection is the process of identifying rare or unusual data points that differ significantly from normal data. It is widely used in fraud detection, network intrusion detection, predictive maintenance, and healthcare. Depending on the problem, different techniques can be used. Statistical methods such as Z-score and IQR are suitable for simple numerical data. For larger and high-dimensional datasets, Isolation Forest is a popular choice because it isolates anomalies quickly through random partitioning. Density-based methods like Local Outlier Factor compare a point with its neighbors, while One-Class SVM learns the boundary of normal data. For complex data such as images or sensor readings, autoencoders can detect anomalies based on reconstruction error. The choice of method depends on the data type, availability of labels, and business requirements.
+----------------------------------------------
+4.Explain you worked on Gen AI project(I explaid for RAG)
+I worked on an enterprise RAG-based Generative AI chatbot that allowed employees to query internal documents using natural language. My responsibilities included document ingestion, preprocessing, recursive chunking, generating embeddings, and storing them in a vector database such as FAISS or ChromaDB. I implemented semantic retrieval using cosine similarity, improved retrieval quality with metadata filtering, hybrid search, and reranking, and integrated an LLM to generate answers using the retrieved context. To reduce hallucinations, I used prompt engineering and similarity score thresholds, ensuring the model responded only when relevant information was available. I evaluated the system using metrics such as Precision@K, Recall@K, MRR, response latency, and human feedback, and deployed it using FastAPI and Docker. This improved document search accuracy and significantly reduced the time users spent finding information.
+--------------------------------------------
+5.how you validate the LLM response
+Answer Overview
+
+LLM responses are validated using:
+
+Ground Truth Comparison
+LLM Evaluation Metrics
+Human Evaluation
+RAG Retrieval Validation
+Hallucination Detection
+Business Rule Validation
+Automated Evaluation Frameworks
+To validate LLM responses, I use a combination of automated and manual methods. In RAG systems, I first validate the retrieval step using metrics such as Precision@K, Recall@K, and MRR to ensure the correct documents are retrieved. Then I verify that the generated answer is supported by the retrieved context to detect hallucinations. If reference answers are available, I use metrics such as BLEU, ROUGE, BERTScore, or Exact Match, depending on the task. I also apply business rule validation for domain-specific constraints and collect human feedback to assess accuracy, relevance, fluency, and completeness. In production, I continuously monitor user feedback and periodically review responses to improve the system over time.
+
+Evaluate the Fine-Tuned Model
+• Use accuracy, perplexity, BLEU score, ROUGE score to assess
+performance.
+• Compare with the base model.
+-------------------------------------------------
+6.How you know the LLM performance 
+We evaluate an LLM using five main areas:
+
+Response Quality
+Retrieval Quality (for RAG)
+Hallucination Rate
+Latency & Cost
+User Feedback
+---------------------------------------------------
+7.Explain about the RAG project
+8.which method need to use for chuncking or chromaDB or saving the data to the chromaDB
+-----------------------------------
+9.what is the memory size of the chromaDB
+ChromaDB has no fixed memory limit; its memory usage depends on the number and size of embeddings, metadata, and documents, while its storage capacity is limited by the available RAM or disk resources, depending on the deployment mode.
+10.RAG application explaination
+11.what are the frameworks have u used
+12.difference b/w function and decorateor
+13.write the psudeo code for the RAG application
+
+6-6-2026
+--------
+cts
+
+
+list = [2,4,9,3,4,7]
+find the min number in the list
+****************************************************
+17-6-26
+------
+Dollite
+how many models you have train
+how to train a model with continuos data , categorical, 
+how to convert catagerical data 
+how about the continuous data
+suppose a colomun have 1 to 100000 number how you work on it
+normalization and standardization
+how to handel the overfitting
+
+****************************************************
+Persistence
+
+1.accuracy = 91
+  F1 score = 75 what is that why we got like that?
+Ans:- for a imbalance data we will get the results like that
+
+2.Equliadian distance and coefficient
+
+3.
+=====================================================
+10-7-2026
+
+Difference b/w list and tuple in python
+
+2nd largest number 
+
+correlation and covariance?
+
+what is tensor and what are different data types in tensor
+
+explain about xgboost end to end
+
+what is the parameter you select for comparing the loss function
+
+cuda prograiming have used any where?
+****************************************************
+TCS 1-8-26
+
+which gen AI model have you worked on.
+
+for RAG can we use any other model or only LLama is enough
+
+what is encoder
+
+what is decoder
+
+why we use for encoder and decoder
+
+any chuncking strategy name?
+
+how you come up with you know that which chuncking strategy have you used
+
+Difference b/w list and tuple in python
+
+tell me about prompting techniques
+
+d/w multi shot prompting and chain of thoughts
+
+recursive or structure-based chunking.
+semantic chunking
+
+PDFs with normal paragraphs → recursive chunking
+Legal/HR documents with clear sections → structure/heading-based chunking
+Technical documentation → section/paragraph-based chunking
+Very long documents with related concepts → semantic chunking
+
+===============================================
+
+7-8-2026
+--------
+Mphisis
+
+1.tell me about the rag application
+
+2.how do you come to know that which chunking tansformer can you for the specifi ceniro
+
+3.how you check LLm response is correct or not
+
+4. 
+
+===================================================
+TCS 13-8-26
+
+have you create chat bot
+
+what arch. have u use in you chat bot
+
+hwo to handel the multiple users at a time example 1000 users
+
+langchain
+
+d/w langchain and langgraph
+
+how many models have you worked on 
+
+what is the temperature in GenAI
+===================================================
+Top P and Top K
+
+Top-K
+
+Top-K means the model considers only the K highest-probability tokens for the next token.
+Token probabilities:
+
+Delhi    → 40%
+Mumbai   → 25%
+Chennai  → 15%
+Pune     → 10%
+Kolkata  → 5%
+Others   → 5%
+
+if Top-K = 3
+The model considers only:
+Delhi
+Mumbai
+Chennai
+
+Top-P (Nucleus Sampling)
+
+Top-P means the model considers the smallest group of tokens whose cumulative probability reaches P.
+
+Example:
+
+Delhi    → 40%
+Mumbai   → 25%
+Chennai  → 15%
+Pune     → 10%
+
+If:Top-P = 0.80
+
+Cumulative probability:
+
+40% + 25% + 15% = 80%
+
+So the model considers:
+
+Delhi + Mumbai + Chennai
+
+Temperature → changes probability distribution
+Top-K       → limits candidates by count
+Top-P       → limits candidates by cumulative probability
+=======================================================================
+
+d/w top and temperature
+
+Temperature → changes probability distribution
+Top-K       → limits candidates by count
+Top-P       → limits candidates by cumulative probability
+=====================================================================
+
+have you work on the advance RAG
+
+how to check when your RAG system is halicunated
+
+when sys is getting the right chuncks but RAG sys is still halicunation
+
+user give the right query and also rith chunks are taken (i have explain about temperature and Top p)
+
+MCP
+
+how to connect different AI tool ? (N8n in have explained)
+
+difference b/w API and MCP
+
+why we use ReRanker ?
+
+why we use Validation when we have training and testing.
+
+d/w RNN and LSTM  and Transformers
+
+d/w Bagging and  boosting 
+
+when data has the multiple uniqe values are there what encoder have used
+
+when to use one hot encoder and target encoder
+
+when to use ordinal encoder and hot encoder and target encoder
+
+A2A
+
+pandas and numpy
+
+==================================================================
+19-8-26
+
+PWD
+---
+explain about RAG Archetucture
+
+indexing the vector data base
+
+what is hybride search
+"Hybrid search combines BM25-based keyword search with vector-based semantic search. BM25 is effective at matching exact keywords, while vector search identifies semantically similar content using embeddings and similarity measures such as cosine similarity.
+
+hwo keyword search works
+
+have you workd on any classification model
+
+d/w random forest and xgboot
+================================================================
+24-8-26 Accenture
+what is about cosine similarity
+
+Cosine similarity measures the similarity between two embedding vectors based on the angle between them, and in RAG it is commonly used to find the document chunks that are semantically closest to the user's query.
+
+Cosine similarity measures the semantic similarity between two vectors. A value closer to 1 means they are more similar, while a value closer to 0 means they are less similar.
+
+Cosine Similarity(A,B)= A⋅B​ / ∣∣A∣∣∣∣B∣∣
+
+A · B = dot product of the two vectors
+||A|| = magnitude of vector A
+||B|| = magnitude of vector B
+
+User Query
+    ↓
+Embedding
+    ↓
+Cosine Similarity
+    ↓
+Rank documents
+    ↓
+Top-K
+    ↓
+Reranker
+    ↓
+LLM
+========================
+TigerAnylitics
+--------------
+nput: [1,[2,[3,[4]],5],6]
+Pattern: 1*1 + 2*2 + 3*3 + 4*4 + 5*2 + 6*1 
+Output: Integer which is computed value  of pattern 
+
+Input: [7,[2,[3,[4]],5],6]
+Pattern: 7*1 + 2*2 + 3*3 + 4*4 + 5*2 + 6*1 
+Output: Integer which is computed value  of pattern 
+
+Input: [1,[2,[3,[4, 7]],5],6]
+Pattern: 1*1 + 2*2 + 3*3 + 4*4 + 7*4 + 5*2 + 6*1 
+Output: Integer which is computed value  of pattern 
+
+Input: [1,[2,[3,[3, 7]],5],6]
+Pattern: 1*1 + 2*2 + 3*3 + 3*4 + 7*4 + 5*2 + 6*1 
+Output: Integer which is computed value  of pattern
+
+Input: [1,[2,[3,[3, 7]],5],6,[1,2]]
+Pattern: 1*1 + 2*2 + 3*3 + 3*4 + 7*4 + 5*2 + 6*1 + 1*2 + 2*2
+Output: Integer which is computed value  of pattern
+========================================
+CGI
+explain about the what is problem of the project?
+
+==============================
+Virtusa (25-9-26)
+
+Name    Age    CountryName
+Ram    30    Russia
+Radha    31    Russia,Norway
+Kannu    35    Norway, Belgium
+
+
+Ram - Youngest Candidate
+Radha - Not Youngest, Not Eldest
+Kannu -Eldest Candidate
+
+people = [
+    {"name": "Ram", "age": 30, "country": ["Russia"]},
+    {"name": "Radha", "age": 31, "country": ["Russia", "Norway"]},
+    {"name": "Kannu", "age": 35, "country": ["Norway", "Belgium"]}
+]
+
+ages = [person["age"] for person in people]
+
+youngest = min(ages)
+eldest = max(ages)
+
+for person in people:
+    if person["age"] == youngest:
+        print(person["name"], "- Youngest Candidate")
+    elif person["age"] == eldest:
+        print(person["name"], "- Eldest Candidate")
+    else:
+        print(person["name"], "- Not Youngest, Not Eldest")
+
+---------------------------------
+
+people = [
+    ("Ram", 30, "Russia"),
+    ("Radha", 31, "Russia,Norway"),
+    ("Kannu", 35, "Norway,Belgium")
+]
+
+youngest = people[0]
+eldest = people[0]
+
+for person in people:
+    if person[1] < youngest[1]:
+        youngest = person
+
+    if person[1] > eldest[1]:
+        eldest = person
+
+for person in people:
+    if person == youngest:
+        print(person[0], "- Youngest Candidate")
+    elif person == eldest:
+        print(person[0], "- Eldest Candidate")
+    else:
+        print(person[0], "- Not Youngest, Not Eldest")
+
+=======================================================================
+50 Total chunks in DB
+30 relevant chunks for the given query
+20 retrieved from relevant chunks
+
+prssion and recall
+
+====================================================
+1. Python - Pandas
+Given a dataset containing customer call transcripts, write a Python program using Pandas to clean missing values, preprocess the text, and calculate the frequency of the 10 most common words.
+
+Ans.Pandas.fillna('mycolomun')
+
+2. SQL
+Given a table Customer_Interactions with columns customer_id, interaction_date, interaction_type, and sentiment_score, write an SQL query to calculate the monthly average sentiment score and rank the months from highest to lowest average sentiment score.
+
+Ans.
+
+select customer_id,interaction_date ,interaction_type,sentiment_score
+(
+    select sentiment_score as ordered asc avg(sentiment_score)
+) 
+from Customer_Interactions
+
+
+3. Natural Language Processing (NLP) Tools & Techniques
+
+Production Intent Classification & Slot Filling with Edge Cases
+
+You are building an intent-and-slot pipeline for a banking assistant. Standard models misclassify multi-intent utterances like "I want to block my card and check my last transaction", and fail completely on Out-of-Scope (OOS) inputs like "What's the weather today?".
+
+Tasks:
+
+1. Write a Python snippet (using Hugging Face transformers or PyTorch) to construct a multi-task head (Intent Classification + Sequence Labeling for slots).
+
+2. Implement an embedding-distance threshold (e.g., Cosine Similarity / Mahalanobis Distance on [CLS] embeddings) to flag OOS queries.
+
+3. Show how you handle label alignment when subword tokenization splits a single word into multiple tokens (e.g., "unauthorized" → ["un", "##auth", "##orized"]).
+
+Sample Dataset (nlp_intent_slots.json):
+
+JSON
+[
+  {
+    "id": "utt_01",
+    "text": "Block my debit card ending in 4321 immediately.",
+    "tokens": ["Block", "my", "debit", "card", "ending", "in", "4321", "immediately"],
+    "intent": "block_card",
+    "slot_tags": ["O", "O", "B-card_type", "I-card_type", "O", "O", "B-card_last4", "O"],
+    "is_oos": false
+  },
+  {
+    "id": "utt_02",
+    "text": "Who won the cricket match yesterday?",
+    "tokens": ["Who", "won", "the", "cricket", "match", "yesterday"],
+    "intent": "out_of_scope",
+    "slot_tags": ["O", "O", "O", "O", "O", "O"],
+    "is_oos": true
+  }
+]
+
+Ans.
+
+
+Power BI
+You have a fact table Sales with:
+Sales[CustomerID]
+Sales[Amount]
+Sales[Date]
+Using the Sales table, create a DAX measure that returns the number of customers who made more than one purchase in the last 60 days relative to the selected date. (Repeat Customers count)
+============================================
+Accenture Final Round
+---------------------
+what type of Embedding have used in you project
+OpenAIEmbedding models
+
+Which one should you choose for RAG?
+- text-embedding-3-small — a good starting point for cost-effective RAG.
+- text-embedding-3-large — evaluate when retrieval quality is especially important, including multilingual use cases.
+- text-embedding-ada-002 — mainly relevant when maintaining an older application.
+
+Model	Default embedding dimensions
+text-embedding-3-small	1,536
+text-embedding-3-large	3,072
+text-embedding-ada-002	1,536
+
+2.name OpenAI lLms
+
+GPT-4o — multimodal model for text, images, and other supported inputs.
+GPT-4.1 — model family focused on instruction following, coding, and long-context tasks.
+GPT-4.1 mini / nano — smaller variants designed for lower latency and cost.
+GPT-5 family — newer-generation models with improved reasoning and general capabilities.
+Open-weight GPT models — models released with downloadable weights for supported self-hosting use cases.
+
+model = chatOpenAI(temperature=0,model="gpt-4-1106-preview")
+
+or 
+
+model = chatAnthropic(temperature=0,model="claude-3-opus-20240229")
+
+Anthropic models
+
+Claude Opus 5.5	Complex reasoning, coding, and knowledge work
+Claude Sonnet 5.5	Balance of intelligence, speed, and cost
+Claude Haiku	Fast, cost-effective, high-volume tasks
+Claude Fable	Advanced reasoning and long-running agentic tasks
+Claude Mythos	Advanced capabilities; availability may be restricted
+
+3.Llm validation frameworks
+RAGAS
+ROUGE
+BLUE
+BERTscore
+LLM as a Judge
+
+4.how to handel the data privasi
+================================================
+RAG
+
+1. Documents loading -> PDF,Txt,webpages,directory -> PyPDFLoader for PDF's,TextLoader for simple text,webBaseLoader for web pages , UnstructureLoader for complex docs
+
+2.chunking or Text splitting -> splitting the date in to fixted length (fixed , recursive , semantic)
+
+1	Character Text Splitter			Splits text based on character count				Simple text documents
+2	Recursive Character Text Splitter ⭐	Splits using separators such as paragraphs, newlines, and spaces	General-purpose RAG
+3	Token Text Splitter			Splits based on token count					Controlling LLM context size
+4	Sentence Text Splitter			Splits at sentence boundaries					FAQs and conversational text
+5	Paragraph Text Splitter			Splits by paragraphs						Articles and reports
+6	Markdown Header Text Splitter		Splits according to Markdown headings				Technical documentation
+7	HTML Header Text Splitter			Splits using HTML heading structure				Web pages and HTML documents
+8	Semantic Text Splitter			Uses embedding similarity to identify topic changes			Documents with changing topics
+9	Code Text Splitter			Splits according to programming-language structure			Source code and API documentation
+10	Document-Structure Splitter		Uses sections, tables, pages, or other document boundaries		PDFs, manuals, and legal documents
+
+
+3. Embeddings
+
+Model					Default embedding dimensions
+text-embedding-3-small (OpemAI)		1,536
+text-embedding-3-large (OpemAI)		3,072
+text-embedding-ada-002 (OpemAI)		1,536
+
+gemini embedding 		768 dimen
+BEG-small 			384 dimen
+
+4. Models
+
+name OpenAI lLms
+
+GPT-4o — multimodal model for text, images, and other supported inputs.
+GPT-4.1 — model family focused on instruction following, coding, and long-context tasks.
+GPT-4.1 mini / nano — smaller variants designed for lower latency and cost.
+GPT-5 family — newer-generation models with improved reasoning and general capabilities. (tell in the interview)
+Open-weight GPT models — models released with downloadable weights for supported self-hosting use cases.
+==========================================================
+Sudhi company
+Problem - Fetch the count of digits after the decimal
+Input = 12.094
+Output = 3
+
+
+
